@@ -1,5 +1,5 @@
 {
-  "name": "interviewiq",
+  "name": "prepmate",
   "main": "deploy/frontend.mjs",
   "compatibility_date": "2025-10-01",
   "assets": {
