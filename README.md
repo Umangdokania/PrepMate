@@ -10,7 +10,7 @@
     <img alt="Node.js 22.17 or newer" src="https://img.shields.io/badge/Node.js-22.17%2B-398543?logo=nodedotjs&amp;logoColor=white" />
     <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-336791?logo=postgresql&amp;logoColor=white" />
   </p>
-  <p><a href="#features">Features</a> · <a href="#quick-start">Quick start</a> · <a href="#first-interview">First interview</a> · <a href="#architecture">Architecture</a> · <a href="#project-guides">Documentation</a></p>
+  <p><a href="#interview-flow">Interview flow</a> · <a href="#features">Features</a> · <a href="#quick-start">Quick start</a> · <a href="#first-interview">First interview</a> · <a href="#architecture">Architecture</a> · <a href="#project-guides">Documentation</a></p>
 </div>
 
 ---
@@ -20,6 +20,29 @@ PrepMate is a full-stack interview practice app for students, graduates and prof
 **For example**, imagine you're preparing for a backend interview. You explain how a SQL join works but leave out what happens to unmatched rows. In a conversational interview, the report can quote your explanation and point out the missing detail. You can then try a query in the SQL lab, review the concept and take another assessment to see whether your explanation improved.
 
 > **Try it locally without an AI key.** The guided workshop and SQL lab work with the local setup below. Conversational interviews and programming execution require additional services. See the [release checklist](IMPLEMENTATION_STATUS.md) for outstanding production checks.
+
+## Interview flow
+
+```mermaid
+flowchart TD
+    A(["Choose a role and practice goal"]) --> B{"Interview mode?"}
+    B -->|Guided workshop| C["Answer a knowledge check"]
+    B -->|Conversational AI| D["Respond to a tailored question"]
+    C --> E["Check against the answer key"]
+    D --> F["Evaluate the answer against a rubric"]
+    E --> G{"Session complete?"}
+    F --> G
+    G -->|No| H["Continue in the same mode"]
+    H -->|Guided| C
+    H -->|AI follow-up or next question| D
+    G -->|Yes| I["Review scores and missed concepts"]
+    I --> J["Study a lesson and take a quiz"]
+    J --> K(["Reassess the skill and compare results"])
+    classDef focus fill:#4338ca,color:#fff,stroke:#818cf8
+    classDef result fill:#115e59,color:#fff,stroke:#2dd4bf
+    class A,B focus
+    class I,K result
+```
 
 ## Features
 
@@ -67,6 +90,28 @@ For the shortest local walkthrough, skip document import and choose **Guided wor
 7. In AI & account settings, export records, remove a provider credential, reset preparation history or delete the account.
 
 ## Architecture
+
+The browser can reach the Node.js server directly or through the optional Cloudflare frontend. Dotted arrows show integrations that depend on the deployment.
+
+```mermaid
+flowchart TD
+    UI["React workspace"] -->|Direct requests| API["Node.js API"]
+    UI -.->|Hosted frontend| CF["Cloudflare Worker"]
+    CF -->|Forward API requests| API
+    UI -.->|Hosted sign-in| AUTH["Supabase Auth"]
+    API --> DB[("PGlite or PostgreSQL")]
+    API --> SQL["SQL practice"]
+    SQL -->|Local| L["Disposable SQLite process"]
+    SQL -->|Production| P["Private SQL worker"]
+    API -.-> AI["AI gateway"]
+    AI --> M["Selected model provider"]
+    API -.-> CODE["Judge0 code runner"]
+    API -.-> MAIL["Brevo or Resend"]
+    classDef core fill:#4338ca,color:#fff,stroke:#818cf8
+    classDef data fill:#115e59,color:#fff,stroke:#2dd4bf
+    class UI,API core
+    class DB,SQL,AI data
+```
 
 | Layer | Implementation |
 | --- | --- |
