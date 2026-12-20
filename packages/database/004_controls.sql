@@ -1,0 +1,10 @@
+ALTER TABLE ai_connections ADD COLUMN token_limit integer NOT NULL DEFAULT 100000;
+ALTER TABLE ai_connections ADD COLUMN preferences jsonb NOT NULL DEFAULT '{}';
+ALTER TABLE ai_dispatch ADD COLUMN scope text;
+ALTER TABLE ai_dispatch ADD COLUMN reserved integer NOT NULL DEFAULT 0;
+CREATE TABLE provider_flows(user_id uuid PRIMARY KEY REFERENCES users ON DELETE CASCADE,verifier text,secret text,expires timestamptz NOT NULL);
+CREATE TABLE app_settings(name text PRIMARY KEY,value integer NOT NULL);
+CREATE TABLE feedback(id uuid PRIMARY KEY,user_id uuid REFERENCES users ON DELETE CASCADE,body text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE audit_log(id uuid PRIMARY KEY,actor uuid REFERENCES users ON DELETE SET NULL,action text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE preferences(user_id uuid PRIMARY KEY REFERENCES users ON DELETE CASCADE,reminders boolean NOT NULL DEFAULT true,timezone text NOT NULL DEFAULT 'UTC');
+INSERT INTO schema_versions(version) VALUES (4);

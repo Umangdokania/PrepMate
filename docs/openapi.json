@@ -1,0 +1,1116 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "InterviewIQ AI API",
+    "version": "0.1.0",
+    "description": "JSON over same-origin HTTP. Mutations require matching Origin and Content-Type application/json. Owner-scoped endpoints require the session cookie. See implementation schemas for complete body and response field constraints."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "iiq_session"
+      }
+    }
+  },
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Service and database readiness",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/options": {
+      "get": {
+        "summary": "Enabled identity methods",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "summary": "Register email and password",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Create an application session",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/otp": {
+      "post": {
+        "summary": "Request an email or SMS code",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "summary": "Verify a one-time code",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/forgot": {
+      "post": {
+        "summary": "Request a hosted password recovery code",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/reset": {
+      "post": {
+        "summary": "Verify recovery and replace password",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/oauth": {
+      "post": {
+        "summary": "Start an enabled OAuth flow",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/callback": {
+      "post": {
+        "summary": "Exchange an OAuth code",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Revoke current session",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workspace": {
+      "get": {
+        "summary": "Owner-scoped candidate overview, recent history, settings and readiness",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        }
+      }
+    },
+    "/profile": {
+      "put": {
+        "summary": "Create or update approved career profile",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/extract": {
+      "post": {
+        "summary": "Extract text from bounded base64 PDF, TXT or DOCX",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents": {
+      "post": {
+        "summary": "Store explicitly approved document text",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{id}/analyze": {
+      "post": {
+        "summary": "Generate editable structured fields with document-specific consent",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{id}/analysis": {
+      "put": {
+        "summary": "Save verified structured document fields",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{id}": {
+      "delete": {
+        "summary": "Remove an owned document",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai-providers/models": {
+      "post": {
+        "summary": "Retrieve model catalog",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai-providers/connect": {
+      "post": {
+        "summary": "Test generation and atomically save configuration",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai-providers/managed-default": {
+      "post": {
+        "summary": "Activate configured platform model with consent",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai-providers/authorize": {
+      "post": {
+        "summary": "Start OpenRouter PKCE",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai-providers/exchange": {
+      "post": {
+        "summary": "Exchange an authorized provider code",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai-providers": {
+      "delete": {
+        "summary": "Disconnect and delete saved credential",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interviews": {
+      "post": {
+        "summary": "Start or retrieve a session by client-generated UUID",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interviews/{id}": {
+      "get": {
+        "summary": "Read owned session, turns and execution evidence",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Delete interview and dependent evidence",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interviews/{id}/respond": {
+      "post": {
+        "summary": "Submit answer or skip using requestId and questionId",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interviews/{id}/pause": {
+      "post": {
+        "summary": "Pause active session",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interviews/{id}/resume": {
+      "post": {
+        "summary": "Resume paused session",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interviews/{id}/complete": {
+      "post": {
+        "summary": "Complete session and commit report and learning records",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lessons/{id}/open": {
+      "post": {
+        "summary": "Retrieve authored content or generate an AI lesson",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lessons/{id}/quiz": {
+      "post": {
+        "summary": "Grade one quiz choice and update completion",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lessons/{id}/schedule": {
+      "post": {
+        "summary": "Set next revision date",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mentor": {
+      "post": {
+        "summary": "Answer a career preparation question",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/code/languages": {
+      "get": {
+        "summary": "Active allowlisted Judge0 runtimes",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        }
+      }
+    },
+    "/code/run": {
+      "post": {
+        "summary": "Run code with supplied standard input",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/code/submit": {
+      "post": {
+        "summary": "Evaluate code against server-side tests",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sql/execute": {
+      "post": {
+        "summary": "Execute a bounded query against disposable databases",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/preferences": {
+      "put": {
+        "summary": "Update in-app reminders and timezone",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feedback": {
+      "post": {
+        "summary": "Submit feedback to workspace administrator",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin": {
+      "get": {
+        "summary": "Authorized operational aggregates, feedback and audit",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        }
+      },
+      "post": {
+        "summary": "Update global AI-call entitlement and audit action",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/export": {
+      "get": {
+        "summary": "Download candidate-owned records as JSON",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        }
+      }
+    },
+    "/account/personalization": {
+      "delete": {
+        "summary": "Reset learning history with RESET confirmation",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account": {
+      "delete": {
+        "summary": "Permanently delete account with DELETE confirmation",
+        "responses": {
+          "2XX": {
+            "description": "Successful result"
+          },
+          "default": {
+            "description": "JSON error with error and requestId"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

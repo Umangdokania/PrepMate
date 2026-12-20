@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.data/
+.env
+.env.*
+!.env.example
+artifacts/
+__pycache__/
+
+
+.prepmate-mail-since
+
+# Local exports, macOS metadata and deployment state
+/InterviewIQ-Live.zip
+.DS_Store
+.wrangler/
+.dev.vars*
+*.key
+*.pem

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>PrepMate</title>
+  <defs>
+    <linearGradient id="indigo" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6977f6"/>
+      <stop offset="1" stop-color="#3433a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#indigo)"/>
+  <path fill="#fff" fill-rule="evenodd" d="M15 52V23c0-7 5-12 12-12h8a16 16 0 0 1 0 32H26l-9 10q-2 2-2-1Zm10-18h10a7 7 0 0 0 0-14h-5q-5 0-5 5Z"/>
+  <circle cx="45" cy="49" r="5" fill="#8ff6cd"/>
+</svg>

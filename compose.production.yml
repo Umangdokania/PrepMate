@@ -1,0 +1,24 @@
+services:
+  web:
+    environment:
+      NODE_ENV: production
+      APP_ORIGIN: ${FRONTEND_ORIGIN:-https://${PUBLIC_HOST:?Set PUBLIC_HOST to your public hostname}}
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set PUBLIC_HOST to your public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy-data:/data
+      - proxy-config:/config
+    networks: [egress]
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  proxy-data: {}
+  proxy-config: {}

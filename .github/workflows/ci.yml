@@ -1,0 +1,38 @@
+name: Verify InterviewIQ
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: interviewiq_ci
+          POSTGRES_PASSWORD: disposable-ci
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run test:http
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:disposable-ci@localhost:5432/interviewiq_ci
+      - run: npm run db:migrate && npm run db:seed
+        env:
+          DATABASE_URL: postgresql://postgres:disposable-ci@localhost:5432/interviewiq_ci
+      - run: npm install --prefix /tmp/iiq-browser playwright@1.62.1 && /tmp/iiq-browser/node_modules/.bin/playwright install --with-deps chromium
+      - run: npm run test:browser
+        env:
+          PLAYWRIGHT_MODULE: /tmp/iiq-browser/node_modules/playwright
+          DATABASE_URL: postgresql://postgres:disposable-ci@localhost:5432/interviewiq_ci
+
